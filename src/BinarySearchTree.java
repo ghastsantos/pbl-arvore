@@ -1,11 +1,14 @@
 public class BinarySearchTree {
     private Node root;
+    private Node destacado;
 
     public BinarySearchTree() {
         this.root = null;
+        this.destacado = null;
     }
 
     public void insert(Player j) {
+        destacado = null;
         root = insert(root, j);
     }
 
@@ -22,7 +25,9 @@ public class BinarySearchTree {
     }
 
     public boolean search(String name) {
-        return search(root, name) != null;
+        Node achado = search(root, name);
+        destacado = achado;
+        return achado != null;
     }
 
     private Node search(Node atual, String name) {
@@ -45,6 +50,7 @@ public class BinarySearchTree {
             return null;
         }
         Player removido = encontrado.player;
+        destacado = null;
         root = remove(root, name);
         return removido;
     }
@@ -92,5 +98,9 @@ public class BinarySearchTree {
 
     public Node getRoot() {
         return root;
+    }
+
+    public Node getDestacado() {
+        return destacado;
     }
 }
